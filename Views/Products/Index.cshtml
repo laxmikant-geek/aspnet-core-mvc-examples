@@ -1,0 +1,13 @@
+@model IReadOnlyList<AspNetCoreMvcExamples.Models.Product>
+@{ ViewData["Title"] = "Products"; }
+
+<h2>Products</h2>
+<div class="row">
+    @foreach (var product in Model)
+    {
+        <div class="col-md-4">
+            @* Each card renders via the same partial, model passed explicitly. *@
+            <partial name="_ProductCard" model="product" />
+        </div>
+    }
+</div>

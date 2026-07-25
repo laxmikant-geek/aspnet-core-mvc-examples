@@ -1,0 +1,51 @@
+@model AspNetCoreMvcExamples.Models.EmployeeForm
+@using AspNetCoreMvcExamples.Models
+@{ ViewData["Title"] = "DropDownList binding"; }
+
+<h2>Register employee</h2>
+@if (TempData["Saved"] is string saved) { <p class="alert alert-success">Saved: @saved</p> }
+
+<form asp-action="Index" method="post" style="max-width:420px">
+    <div class="mb-3">
+        <label asp-for="Name" class="form-label"></label>
+        <input asp-for="Name" class="form-control" />
+        <span asp-validation-for="Name" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CountryCode" class="form-label">Country</label>
+        <select asp-for="CountryCode" asp-items="ViewBag.Countries" class="form-select" id="country">
+            <option value="">— pick a country —</option>
+        </select>
+        <span asp-validation-for="CountryCode" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">City (loads from the selected country)</label>
+        <select asp-for="CityId" class="form-select" id="city"><option value="">— pick a country first —</option></select>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Department" class="form-label"></label>
+        <select asp-for="Department" asp-items="Html.GetEnumSelectList<Department>()" class="form-select">
+            <option value="">— pick a department —</option>
+        </select>
+        <span asp-validation-for="Department" class="text-danger"></span>
+    </div>
+
+    <button class="btn btn-primary" type="submit">Save</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        document.getElementById('country').addEventListener('change', async e => {
+            const res = await fetch(`/Dropdown/Cities?country=${e.target.value}`);
+            const cities = await res.json();
+            const city = document.getElementById('city');
+            city.innerHTML = cities.length
+                ? cities.map((c, i) => `<option value="${i + 1}">${c}</option>`).join('')
+                : '<option value="">— pick a country first —</option>';
+        });
+    </script>
+}

@@ -1,0 +1,13 @@
+@model AspNetCoreMvcExamples.Models.Product
+
+<div class="card mb-3">
+    <div class="card-body">
+        <h5 class="card-title">@Model.Name</h5>
+        <p class="card-text">₹@Model.Price.ToString("N2")</p>
+        <p class="card-text">
+            @if (Model.Stock > 0) { <span class="badge bg-success">@Model.Stock in stock</span> }
+            else { <span class="badge bg-danger">Out of stock</span> }
+        </p>
+        <a class="btn btn-sm btn-outline-primary" href="/products/@Model.Id">Details</a>
+    </div>
+</div>

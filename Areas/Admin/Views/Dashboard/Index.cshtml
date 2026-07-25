@@ -1,0 +1,13 @@
+@{
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Admin dashboard";
+}
+
+<h2>Admin dashboard</h2>
+<ul>
+    @foreach (var stat in (Dictionary<string, int>)ViewBag.Stats)
+    {
+        <li><strong>@stat.Key:</strong> @stat.Value</li>
+    }
+</ul>
+<a asp-area="" asp-controller="Products" asp-action="Index">Back to the store</a>

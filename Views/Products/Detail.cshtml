@@ -1,0 +1,6 @@
+@model AspNetCoreMvcExamples.Models.Product
+@{ ViewData["Title"] = Model.Name; }
+
+<h2>@Model.Name</h2>
+<partial name="_ProductCard" model="Model" />
+<a asp-action="Index">Back to products</a>

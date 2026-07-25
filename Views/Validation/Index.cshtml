@@ -1,0 +1,36 @@
+@model AspNetCoreMvcExamples.Models.BookingForm
+@{ ViewData["Title"] = "Custom validation"; }
+
+<h2>Book travel</h2>
+@if (TempData["Saved"] is string saved) { <p class="alert alert-success">@saved</p> }
+
+<form asp-action="Index" method="post" style="max-width:420px">
+    <div class="mb-3">
+        <label asp-for="CustomerName" class="form-label"></label>
+        <input asp-for="CustomerName" class="form-control" />
+        <span asp-validation-for="CustomerName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="TravelDate" class="form-label"></label>
+        <input asp-for="TravelDate" class="form-control" />
+        <span asp-validation-for="TravelDate" class="text-danger"></span>
+    </div>
+    <button class="btn btn-primary" type="submit">Book</button>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        // Client-side adapter for [FutureDate] — mirrors the server rule.
+        $.validator.addMethod('futuredate', function (value, element, params) {
+            if (!value) return true;
+            const picked = new Date(value); const today = new Date(); today.setHours(0,0,0,0);
+            const max = new Date(today); max.setMonth(max.getMonth() + parseInt(params));
+            return picked >= today && picked <= max;
+        });
+        $.validator.unobtrusive.adapters.add('futuredate', ['maxmonths'], function (options) {
+            options.rules['futuredate'] = options.params.maxmonths;
+            options.messages['futuredate'] = options.message;
+        });
+    </script>
+}
