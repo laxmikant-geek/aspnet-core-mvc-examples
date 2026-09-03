@@ -1,0 +1,31 @@
+@model IEnumerable<Product>
+@{
+    ViewData["Title"] = "Products";
+}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"]</title>
+    <script src="https://unpkg.com/htmx.org@2.0.3"></script>
+</head>
+<body>
+    <h1>Products</h1>
+
+    <div class="product-grid">
+        @foreach (var item in Model)
+        {
+            <partial name="_ProductCard" model="item" />
+        }
+    </div>
+
+    <hr />
+
+    <h2>AJAX / HTMX fragment demo</h2>
+    <button hx-get="/Product/Card/3" hx-target="#detail" hx-swap="innerHTML">
+        Load card #3
+    </button>
+    <div id="detail"></div>
+</body>
+</html>

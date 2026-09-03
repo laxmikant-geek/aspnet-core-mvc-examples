@@ -1,0 +1,11 @@
+@model Product
+
+<article class="card">
+    <h2>@Model.Name</h2>
+    <p class="price">@Model.Price.ToString("C")</p>
+    <p>@Model.Description</p>
+    @if (!Model.InStock)
+    {
+        <span class="badge">Out of stock</span>
+    }
+</article>
